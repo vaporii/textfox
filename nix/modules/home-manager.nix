@@ -45,7 +45,6 @@ in
             extraConfig = builtins.readFile "${package}/user.js";
             containersForce = true;
             userChrome = lib.mkBefore (builtins.readFile "${package}/chrome/userChrome.css");
-            userContent = lib.mkBefore (builtins.readFile "${package}/chrome/userContent.css");
           };
         }) cfg.profiles
       );
@@ -56,7 +55,7 @@ in
         "${configDir}${profile}/chrome" = {
           source = pkgs.lib.cleanSourceWith {
             src = "${package}/chrome";
-            filter = path: type: !(type == "regular" && builtins.elem (baseNameOf path) [ "userChrome.css" "userContent.css" ]);
+            filter = path: type: !(type == "regular" && baseNameOf path == "userChrome.css");
           };
           recursive = true;
         };
